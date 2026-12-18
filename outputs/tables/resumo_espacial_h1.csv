@@ -1,0 +1,5 @@
+﻿especificacao,moran_I,z_sim,p_sim_unilateral
+Bruta 2015-2024 (Queen),0.4206,14.501,0.001
+EB Local 2015-2024 (Queen),0.7983,26.823,0.001
+Bruta 2015-2025 (Queen),0.4348,14.608,0.001
+EB Local 2015-2024 (kNN=6),0.7943,30.569,0.001

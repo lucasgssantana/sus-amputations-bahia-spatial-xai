@@ -1,0 +1,5 @@
+﻿preditor,mean_abs_shap,corr_feature_shap
+densidade_demografica,3.1714,0.975
+pct_idosos_60m,0.9704,0.835
+aps_cobertura_pct,0.6632,-0.23
+pib_per_capita,0.2705,0.028

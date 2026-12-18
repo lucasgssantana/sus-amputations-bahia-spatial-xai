@@ -1,0 +1,12 @@
+﻿# Registro Oficial de Desvios do Pré-Registro (OSF: osf.io/67wn2)
+
+**Projeto:** Desertos de prevenção na Bahia: clusters espaciais e determinantes municipais das internações por amputações no SUS (2015–2025) via Aprendizado de Máquina Explicável (XGBoost + TreeSHAP)  
+**Pré-registro congelado em:** 18/12/2026 (`https://osf.io/67wn2`, CC-BY 4.0)  
+**Política de transparência:** Todos os desvios operacionais, de granularidade ou de ambiente em relação ao protocolo congelado são registrados abaixo com justificativa e impacto analítico.
+
+| ID | Data | Seção OSF | Especificação Pré-Registrada | Especificação Executada | Tipo / Impacto | Justificativa Técnica |
+|---|---|---|---|---|---|---|
+| **D1** | 18/12/2026 | Variables (APS) | Percentual médio municipal de cobertura estimada da APS (série histórica e-Gestor AB). | Snapshot de `12/2022` da *Cobertura Potencial da APS* (e-Gestor AB, N=417, 0 ausentes), preservando escala contínua (>100% quando capacidade instalada supera população residente). | Menor / Alinhamento temporal | Alinha exatamente a competência da APS ao ano do Censo Demográfico 2022/IBGE e preserva variância informativa em municípios de pequeno porte. |
+| **D2** | 18/12/2026 | Variables / Analyses (Spatial Block CV) | 5 folds agrupados por *Macrorregião de Saúde* da Bahia (SESAB/IBGE). | 5 folds (`GroupKFold`) agrupados pelas 10 *Regiões Geográficas Intermediárias* oficiais do IBGE (API Localidades v1, BA), salvas em snapshot local. | Menor / Granularidade de bloco | Elimina dependência frágil de `geobr`/`duckdb`, mantendo bloqueio espacial contíguo de grande escala contra *spatial data leakage* com 100% de reprodutibilidade offline. |
+| **D3** | 18/12/2026 | Reliability & Robustness (Item 4) | Especificação suplementar com IVS/IPEA e IDHM (Censo 2010). | Pendente de incorporação em script suplementar dedicado (`03_sensitivity_ivs_idhm.py`). | Em aberto | Rodada principal executada com covariáveis atualizadas (Censo 2022 + e-Gestor AB + PIB); sensibilidade histórica isolada em etapa dedicada. |
+| **D4** | 18/12/2026 | Ambiente Computacional | Não especificado (pinagem de bibliotecas). | Remoção completa de `geobr` e `duckdb` (incompatíveis com Python 3.15/Windows); malha municipal consumida diretamente da API oficial IBGE Malhas v3 (GeoJSON) e congelada em `data/processed/bahia_417_malha.gpkg` com hash SHA-256. | Técnico / Blindagem de reprodutibilidade | Garante execução 100% offline-first após o primeiro snapshot, imune a quebras de wrappers de terceiros. |

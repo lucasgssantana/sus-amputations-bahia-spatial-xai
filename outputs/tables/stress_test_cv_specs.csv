@@ -1,0 +1,4 @@
+﻿especificacao,R2_oof,RMSE_oof,coefs_padronizados
+A_Original_4vars,0.2061,7.471,"{'log_aps': np.float64(0.0), 'pct_idosos_60m': np.float64(1.485), 'log_pib': np.float64(-0.239), 'log_dens': np.float64(4.097)}"
+B_APS_Cap100,0.2019,7.49,"{'aps_cap100': np.float64(-0.122), 'pct_idosos_60m': np.float64(1.487), 'log_pib': np.float64(-0.259), 'log_dens': np.float64(4.054)}"
+C_Com_Dist_Polo,0.2533,7.245,"{'aps_cap100': np.float64(0.229), 'pct_idosos_60m': np.float64(1.565), 'log_pib': np.float64(-0.952), 'log_dens': np.float64(2.875), 'log_dist_polo': np.float64(-2.554)}"
